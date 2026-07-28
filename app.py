@@ -414,8 +414,8 @@ def findings_to_df(findings):
 # --------------------------------------------------------------------------------------
 # CONFIG  (edit these two lines)
 # --------------------------------------------------------------------------------------
-WHATSAPP_NUMBER = "9198XXXXXXXX"   # your number, country code, no + or spaces
-FIRM_NAME = "Invoice Leak Detector"
+WHATSAPP_NUMBER = "918587891659"   # your number, country code, no + or spaces
+FIRM_NAME = "Invoice Leak Detector App"
 
 
 # --------------------------------------------------------------------------------------

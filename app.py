@@ -30,6 +30,17 @@ st.set_page_config(
 
 PORCELAIN_CSS = """
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+/* hide Streamlit default chrome so it doesn't look like a dev tool */
+#MainMenu {visibility:hidden;}
+footer {visibility:hidden;}
+[data-testid="stToolbar"] {display:none;}
+[data-testid="stDecoration"] {display:none;}
+[data-testid="stStatusWidget"] {display:none;}
+.stApp > header {background:transparent;}
+.block-container {padding-top:2.2rem; max-width:1080px;}
+
 :root {
     --ink:      #14201b;
     --ink-soft: #40514a;
@@ -43,24 +54,35 @@ PORCELAIN_CSS = """
     --red:      #b23b3b;
 }
 html, body, [class*="css"], .stApp {
-    font-family: Calibri, Carlito, "Segoe UI", system-ui, sans-serif;
+    font-family: "Inter", Calibri, Carlito, system-ui, sans-serif;
     color: var(--ink);
 }
 .stApp { background: var(--porcelain); }
 section[data-testid="stSidebar"] { background: #f0ede5; border-right: 1px solid var(--line); }
 
-h1, h2, h3 { color: var(--ink); font-weight: 700; letter-spacing: -0.01em; }
+h1, h2, h3 { color: var(--ink); font-family: "Fraunces", serif; font-weight: 600; letter-spacing: -0.015em; }
+.mono { font-family: "IBM Plex Mono", monospace; }
 
 .hero {
     background: var(--card);
     border: 1px solid var(--line);
-    border-left: 5px solid var(--emerald);
-    border-radius: 10px;
-    padding: 22px 26px;
-    margin-bottom: 18px;
+    border-radius: 14px;
+    padding: 30px 32px 28px;
+    margin-bottom: 22px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(20,32,27,.04), 0 12px 32px rgba(20,32,27,.07);
 }
-.hero h1 { margin: 0 0 4px 0; font-size: 1.7rem; }
-.hero p  { margin: 0; color: var(--ink-soft); font-size: 1.02rem; }
+.hero::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 5px;
+    background: linear-gradient(90deg, var(--emerald), var(--blue));
+}
+.hero-top { display: flex; align-items: center; gap: 13px; margin-bottom: 12px; }
+.hero-logo { width: 34px; height: 34px; flex: none; }
+.hero-name { font-family: "Fraunces", serif; font-weight: 700; font-size: 1.35rem; letter-spacing: -.01em; }
+.hero h1 { margin: 0 0 8px 0; font-size: 2.1rem; line-height: 1.05; }
+.hero h1 em { font-style: italic; color: var(--red); }
+.hero p  { margin: 0; color: var(--ink-soft); font-size: 1.05rem; max-width: 62ch; }
 
 .metric-card {
     background: var(--card);
@@ -392,7 +414,7 @@ def findings_to_df(findings):
 # --------------------------------------------------------------------------------------
 # CONFIG  (edit these two lines)
 # --------------------------------------------------------------------------------------
-WHATSAPP_NUMBER = "918587891659"   # your number, country code, no + or spaces
+WHATSAPP_NUMBER = "9198XXXXXXXX"   # your number, country code, no + or spaces
 FIRM_NAME = "Invoice Leak Detector"
 
 
@@ -456,9 +478,16 @@ def build_report_html(findings, total_leak, client_name=""):
 # UI
 # --------------------------------------------------------------------------------------
 st.markdown(
-    '<div class="hero"><h1>🧾 Invoice Leak Detector</h1>'
-    '<p>Upload your invoices. See exactly where money is leaking — with rupee amounts. '
-    'Nothing is stored; your file is used only to build this report.</p></div>',
+    '<div class="hero">'
+    '<div class="hero-top">'
+    '<svg class="hero-logo" viewBox="0 0 32 32">'
+    '<rect x="6" y="4" width="15" height="15" rx="3.5" fill="#0f7a5a"/>'
+    '<rect x="11.5" y="19" width="4" height="9" rx="2" fill="#b23b3b"/></svg>'
+    '<span class="hero-name">Invoice Leak Detector</span></div>'
+    "<h1>There's money <em>leaking</em> out of your invoices.</h1>"
+    '<p>Upload your invoices and see exactly where — duplicate payments, GST errors, '
+    'vendor overcharges — with rupee amounts. Nothing is stored; your file is used only to build this report.</p>'
+    '</div>',
     unsafe_allow_html=True,
 )
 

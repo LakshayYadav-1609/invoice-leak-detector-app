@@ -25,7 +25,7 @@ st.set_page_config(
     page_title="Invoice Leak Detector",
     page_icon="🧾",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
 )
 
 PORCELAIN_CSS = """
@@ -124,6 +124,14 @@ h1, h2, h3 { color: var(--ink); font-family: "Fraunces", serif; font-weight: 600
     background: var(--blue); color:#fff; border:none; border-radius:8px; font-weight:600;
 }
 .footer-note { color: var(--ink-soft); font-size: 0.85rem; margin-top: 26px; }
+.brand-footer {
+    margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--line); text-align: center;
+}
+.brand-footer .bf-name {
+    font-family: "Fraunces", serif; font-weight: 700; font-size: 1.05rem; color: var(--ink);
+}
+.brand-footer .bf-tag { color: var(--emerald-d); font-style: italic; font-weight: 600; }
+.brand-footer .bf-maker { color: var(--ink-soft); font-size: 0.85rem; margin-top: 4px; letter-spacing: .02em; }
 .cta-box {
     background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--blue);
     border-radius: 10px; padding: 16px 20px; margin-top: 22px; font-size: 1rem;
@@ -494,15 +502,11 @@ st.markdown(
 if "mode" not in st.session_state:
     st.session_state.mode = "start"
 
-with st.sidebar:
-    st.subheader("Invoice Leak Detector")
-    st.caption("Find duplicate payments, GST errors, PO overcharges, quantity gaps and calc errors.")
-    st.divider()
-    if st.button("↺ Start over", width="stretch"):
+# Start over lives in the main flow (no sidebar), so it never gets stuck when collapsed
+if st.session_state.mode != "start":
+    if st.button("↺ Start over"):
         st.session_state.mode = "start"
-    st.divider()
-    st.caption("Works with any column names — Bill No, Party, Taxable Value, GST %, Total, etc. "
-               "Export from Tally / Zoho / Busy / Excel as CSV or XLSX.")
+        st.rerun()
 
 df = None
 
@@ -518,14 +522,14 @@ if st.session_state.mode == "start":
             st.rerun()
     with col_b:
         st.markdown("**Scan your own invoices**")
-        st.caption("Upload a CSV / Excel export.")
+        st.caption("Upload a CSV / Excel export. Any column names work — Bill No, Party, Taxable Value, GST %, Total.")
         if st.button("Upload my invoices", type="primary", width="stretch"):
             st.session_state.mode = "upload"
             st.rerun()
 
 elif st.session_state.mode == "sample":
     df = sample_dataframe()
-    st.info("Sample data with realistic leaks baked in. Use **Start over** in the sidebar to upload your own.")
+    st.info("Sample data with realistic leaks baked in. Click **Start over** above to upload your own.")
 
 elif st.session_state.mode == "upload":
     up = st.file_uploader("Upload invoices (CSV or Excel)", type=["csv", "xlsx", "xls"])
@@ -601,6 +605,13 @@ if df is not None:
 
 st.markdown(
     '<div class="footer-note">Estimates flag money <i>at risk</i> — verify each finding before acting. '
-    'Your uploaded file is not stored.</div>',
+    'Your uploaded file is not stored.</div>'
+    '<div class="brand-footer">'
+    '<div class="bf-name"><svg width="18" height="18" viewBox="0 0 32 32" style="vertical-align:-3px">'
+    '<rect x="6" y="4" width="15" height="15" rx="3.5" fill="#0f7a5a"/>'
+    '<rect x="11.5" y="19" width="4" height="9" rx="2" fill="#b23b3b"/></svg> '
+    'Invoice Leak Detector — <span class="bf-tag">Plug the leaks. Keep the cash.</span></div>'
+    '<div class="bf-maker">Crafted by <b>Lalit Yadav </div>'
+    '</div>',
     unsafe_allow_html=True,
 )

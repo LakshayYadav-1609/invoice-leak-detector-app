@@ -124,6 +124,8 @@ h1, h2, h3 { color: var(--ink); font-family: "Fraunces", serif; font-weight: 600
     background: var(--blue); color:#fff; border:none; border-radius:8px; font-weight:600;
 }
 .footer-note { color: var(--ink-soft); font-size: 0.85rem; margin-top: 26px; }
+.opt-title { font-weight: 700; font-size: 1.02rem; margin-bottom: 4px; color: var(--ink); }
+.opt-cap { color: var(--ink-soft); font-size: 0.9rem; min-height: 2.6em; margin-bottom: 10px; }
 .brand-footer {
     margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--line); text-align: center;
 }
@@ -423,7 +425,7 @@ def findings_to_df(findings):
 # CONFIG  (edit these two lines)
 # --------------------------------------------------------------------------------------
 WHATSAPP_NUMBER = "918587891659"   # your number, country code, no + or spaces
-FIRM_NAME = "Invoice Leak Detector App"
+FIRM_NAME = "Invoice Leak Detector"
 
 
 # --------------------------------------------------------------------------------------
@@ -515,14 +517,16 @@ if st.session_state.mode == "start":
     st.markdown("#### Try it in 10 seconds")
     col_a, col_b = st.columns(2)
     with col_a:
-        st.markdown("**See a sample report**")
-        st.caption("Sample invoices with real leaks baked in.")
+        st.markdown('<div class="opt-title">See a sample report</div>'
+                    '<div class="opt-cap">Sample invoices with real leaks baked in.</div>',
+                    unsafe_allow_html=True)
         if st.button("Try with sample data", width="stretch"):
             st.session_state.mode = "sample"
             st.rerun()
     with col_b:
-        st.markdown("**Scan your own invoices**")
-        st.caption("Upload a CSV / Excel export. Any column names work — Bill No, Party, Taxable Value, GST %, Total.")
+        st.markdown('<div class="opt-title">Scan your own invoices</div>'
+                    '<div class="opt-cap">Upload a CSV or Excel export from your books.</div>',
+                    unsafe_allow_html=True)
         if st.button("Upload my invoices", type="primary", width="stretch"):
             st.session_state.mode = "upload"
             st.rerun()
@@ -611,7 +615,7 @@ st.markdown(
     '<rect x="6" y="4" width="15" height="15" rx="3.5" fill="#0f7a5a"/>'
     '<rect x="11.5" y="19" width="4" height="9" rx="2" fill="#b23b3b"/></svg> '
     'Invoice Leak Detector — <span class="bf-tag">Plug the leaks. Keep the cash.</span></div>'
-    '<div class="bf-maker">Crafted by <b>Lalit Yadav </div>'
+    '<div class="bf-maker">Crafted by <b>Lalit Yadav</b> · Delhi</div>'
     '</div>',
     unsafe_allow_html=True,
 )
